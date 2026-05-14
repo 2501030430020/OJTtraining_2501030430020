@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,7 +7,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Premium Ecommerce Website</title>
-
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -17,8 +17,6 @@
 
 <body>
 
- 
-
   <header class="navbar">
 
     <div class="logo">SHOPIX</div>
@@ -27,29 +25,26 @@
       <ul class="nav-links">
         <li><a href="#">Home</a></li>
         <li><a href="#">Shop</a></li>
-        <li><a href="#">Collections</a></li>
+        <li><a href="#collections">Collections</a></li>
         <li><a href="#">About</a></li>
       </ul>
     </nav>
 
     <div class="nav-buttons">
-      <button class="login-btn">Login</button>
+      <button class="login-btn" id="openLogin">Login</button>
       <button class="cart-btn">Cart</button>
     </div>
 
   </header>
 
 
-
   <section class="hero">
 
     <div class="slider">
 
-
-
       <div class="slide active">
 
-       <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop">
 
         <div class="content">
 
@@ -66,11 +61,10 @@
 
       </div>
 
-  
 
       <div class="slide">
 
-    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop">
 
         <div class="content">
 
@@ -88,10 +82,9 @@
       </div>
 
 
-
       <div class="slide">
 
-    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1600&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1600&auto=format&fit=crop">
 
         <div class="content">
 
@@ -117,27 +110,142 @@
   </section>
 
 
-
-  <section class="product-list">
+  <section class="product-list" id="collections">
 
     <h2>Trending Collections</h2>
 
     <div class="list-container">
 
-      <div class="item">Shoes</div>
-      <div class="item">Jackets</div>
-      <div class="item">Watches</div>
-      <div class="item">Bags</div>
-      <div class="item">Hoodies</div>
-      <div class="item">Sneakers</div>
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop">
+        <h3>Premium Sneakers</h3>
+        <p>Modern streetwear collection</p>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=800&auto=format&fit=crop">
+        <h3>Oversized T-Shirts</h3>
+        <p>Comfort meets luxury fashion</p>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800&auto=format&fit=crop">
+        <h3>Luxury Watches</h3>
+        <p>Timeless premium designs</p>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=800&auto=format&fit=crop">
+        <h3>Stylish Hoodies</h3>
+        <p>Trending winter essentials</p>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=800&auto=format&fit=crop">
+        <h3>Fashion Bags</h3>
+        <p>Luxury collection for all</p>
+      </div>
+
+      <div class="item">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=800&auto=format&fit=crop">
+        <h3>Denim Jackets</h3>
+        <p>Classic and trendy look</p>
+      </div>
 
     </div>
 
   </section>
 
 
+  <div class="auth-modal" id="authModal">
 
-  <script src="script.js"></script>
+    <div class="auth-box">
+
+      <span class="close-btn" id="closeModal">&times;</span>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="loginTab">Login</button>
+        <button class="tab-btn" id="registerTab">Register</button>
+      </div>
+
+      
+      <form class="auth-form active-form" id="loginForm">
+        <h2>Welcome Back</h2>
+
+        <input type="email" placeholder="Enter your email" required>
+        <input type="password" placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+      </form>
+
+      
+      <form class="auth-form" id="registerForm">
+        <h2>Create Account</h2>
+
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="password" placeholder="Create Password" required>
+
+        <button type="submit">Register</button>
+      </form>
+
+    </div>
+
+  </div>
+
+
+ <script>
+
+const slides = document.querySelectorAll(".slide");
+
+const next = document.querySelector(".next");
+const prev = document.querySelector(".prev");
+
+let index = 0;
+
+function showSlide(n){
+
+  slides.forEach((slide) => {
+    slide.classList.remove("active");
+  });
+
+  slides[n].classList.add("active");
+}
+
+next.addEventListener("click", () => {
+
+  index++;
+
+  if(index >= slides.length){
+    index = 0;
+  }
+
+  showSlide(index);
+});
+
+prev.addEventListener("click", () => {
+
+  index--;
+
+  if(index < 0){
+    index = slides.length - 1;
+  }
+
+  showSlide(index);
+});
+setInterval(() => {
+
+  index++;
+
+  if(index >= slides.length){
+    index = 0;
+  }
+
+  showSlide(index);
+
+}, 4000);
+
+</script>
 
 </body>
 
